@@ -61,10 +61,10 @@ services:
     image: mysql:latest
     container_name: mysql
     environment:
-      - MYSQL_ROOT_PASSWORD=Zpxy201314
+      - MYSQL_ROOT_PASSWORD=Sql123123
       - MYSQL_DATABASE=test
       - MYSQL_USER=root
-      - MYSQL_PASSWORD=Zpxy201314
+      - MYSQL_PASSWORD=Sql123123
     ports:
       - "3306:3306"
     volumes:

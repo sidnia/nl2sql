@@ -5,7 +5,7 @@ import pymysql
 
 # 服务器配置（直接用你的地址，无需修改）
 SERVER_IP = "101.37.80.167"
-MYSQL_PWD = "Zpxy201314"
+MYSQL_PWD = "Sql123123"
 
 def test_elasticsearch():
     """测试 Elasticsearch 是否可访问"""
@@ -39,10 +39,13 @@ def test_qdrant():
         return f"❌ Qdrant 错误：{str(e)}"
 
 def test_embeddings():
-    """测试 Embeddings 推理服务"""
+    """测试 Embeddings 推理服务是否可访问"""
     try:
-        resp = requests.get("http://101.37.80.167:8081", timeout=10)
-        return "✅ Embeddings 服务正常"
+        resp = requests.get(f"http://{SERVER_IP}:8081/health", timeout=5)
+        if resp.status_code == 200:
+            return "✅ Embeddings 服务正常"
+        else:
+            return "❌ Embeddings 服务异常"
     except Exception as e:
         return f"❌ Embeddings 错误：{str(e)}"
 
